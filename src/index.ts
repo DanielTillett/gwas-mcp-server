@@ -64,6 +64,8 @@ async function list(resource: string, params: Args, key = resource.replaceAll('-
       !Number.isInteger(page.number) || !Number.isInteger(page.totalPages)) {
     throw new Error('Invalid GWAS Catalog response for ' + resource);
   }
+  if (page.number === 0 && page.totalElements > 0 && !rows.length)
+    throw new Error('Incomplete GWAS Catalog first page');
   return { rows, total: page.totalElements, page: page.number, totalPages: page.totalPages };
 }
 

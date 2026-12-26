@@ -42,3 +42,7 @@ test('allows an empty page past the end without losing the total', async () => {
   assert.deepEqual(page.associations, []);
   assert.equal(page.total, 21);
 });
+
+test('rejects an incomplete first page', async () => {
+  await assert.rejects(call('search_associations', { query: 'incomplete' }), /Incomplete GWAS/i);
+});

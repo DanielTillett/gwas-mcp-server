@@ -1,6 +1,7 @@
 import axios from 'axios';
 
 axios.defaults.adapter = async config => {
+  if (config.params?.efo_trait === 'incomplete') return { config, data: { _embedded: { associations: [] }, page: { number: 0, totalPages: 2, totalElements: 22 } } };
   const { url, params } = config;
   if (!config.baseURL.endsWith('/v2')) throw new Error('Expected v2');
   if (params?.page === 5) return { data: { page: { totalElements: 21, totalPages: 2, number: 5 } } };

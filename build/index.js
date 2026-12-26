@@ -50,6 +50,8 @@ async function list(resource, params, key = resource.replaceAll('-', '_')) {
         !Number.isInteger(page.number) || !Number.isInteger(page.totalPages)) {
         throw new Error('Invalid GWAS Catalog response for ' + resource);
     }
+    if (page.number === 0 && page.totalElements > 0 && !rows.length)
+        throw new Error('Incomplete GWAS Catalog first page');
     return { rows, total: page.totalElements, page: page.number, totalPages: page.totalPages };
 }
 // Preserve the MCP field names while reading the Catalog v2 snake_case payload.
